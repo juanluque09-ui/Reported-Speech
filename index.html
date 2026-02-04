@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B2 Reported Speech Practice</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --card2:#0f172a;
+      --text:#e6eefc;
+      --muted:#a8b4d6;
+      --accent:#7cdbff;
+      --accent2:#b7ff7c;
+      --danger:#ff6b6b;
+      --warn:#ffd166;
+      --ok:#3ddc97;
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 800px at 25% 10%, rgba(124,219,255,.15), transparent 55%),
+                  radial-gradient(900px 700px at 90% 25%, rgba(183,255,124,.12), transparent 55%),
+                  linear-gradient(180deg, #070b14, var(--bg));
+      color:var(--text);
+      min-height:100vh;
+      padding:24px;
+    }
+    header{
+      max-width:1100px;
+      margin:0 auto 18px;
+      display:flex;
+      gap:16px;
+      align-items:flex-end;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .title{display:flex;flex-direction:column;gap:6px;}
+    h1{margin:0;font-size:clamp(22px, 3.2vw, 34px);letter-spacing:.2px;}
+    .sub{margin:0;color:var(--muted);line-height:1.35;max-width:80ch;}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+    .chip{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .chip strong{color:var(--text)}
+
+    main{max-width:1100px;margin:0 auto;display:grid;grid-template-columns: 340px 1fr;gap:18px;}
+    @media (max-width: 980px){main{grid-template-columns:1fr;}}
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel .hd{
+      padding:14px 16px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      background: rgba(0,0,0,.15);
+      border-bottom:1px solid rgba(255,255,255,.09);
+    }
+    .panel .hd h2{margin:0;font-size:15px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);}
+    .panel .bd{padding:16px;}
+
+    .btn{
+      appearance:none;
+      border:none;
+      background:rgba(255,255,255,.08);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      transition:.15s transform, .15s background, .15s border;
+      border:1px solid rgba(255,255,255,.10);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.11)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{background:rgba(124,219,255,.18); border-color:rgba(124,219,255,.35)}
+    .btn.primary:hover{background:rgba(124,219,255,.24)}
+    .btn.good{background:rgba(61,220,151,.18); border-color:rgba(61,220,151,.35)}
+    .btn.warn{background:rgba(255,209,102,.16); border-color:rgba(255,209,102,.35)}
+    .btn.danger{background:rgba(255,107,107,.16); border-color:rgba(255,107,107,.35)}
+    .btn.small{padding:8px 10px; border-radius:10px; font-size:13px}
+
+    select, input[type="text"], textarea{
+      width:100%;
+      background:rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:110px; resize:vertical}
+    label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-spacing:.2px;}
+
+    .stat{display:grid;grid-template-columns: 1fr 1fr;gap:10px;margin-top:12px;}
+    .stat .box{padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);}
+    .stat .k{font-size:12px;color:var(--muted)}
+    .stat .v{font-size:18px;font-weight:800;margin-top:4px}
+
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 12px 0;}
+    .tab{
+      padding:9px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      cursor:pointer;
+      font-weight:700;
+      color:var(--muted);
+      font-size:13px;
+      user-select:none;
+    }
+    .tab.active{background:rgba(124,219,255,.18);border-color:rgba(124,219,255,.35);color:var(--text);}
+
+    .taskWrap{padding:12px 16px 16px;}
+    .taskMeta{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0 10px;}
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:var(--muted);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .prompt{padding:14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.10);}
+    .prompt .quote{font-size:15px;line-height:1.45;margin:0;}
+    .prompt .ctx{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.4;}
+
+    .choices{margin-top:12px;display:grid;gap:10px;}
+    .choice{
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      cursor:pointer;
+      transition:.12s transform, .12s background, .12s border;
+      user-select:none;
+    }
+    .choice:hover{transform:translateY(-1px); background:rgba(255,255,255,.08)}
+    .choice.correct{border-color:rgba(61,220,151,.55); background:rgba(61,220,151,.12)}
+    .choice.wrong{border-color:rgba(255,107,107,.55); background:rgba(255,107,107,.10)}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;}
+
+    .explain{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px dashed rgba(255,255,255,.20);
+      color:var(--muted);
+      line-height:1.4;
+      display:none;
+    }
+    .explain.show{display:block}
+    .explain strong{color:var(--text)}
+
+    .tokens{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);margin-top:12px;}
+    .token{padding:8px 10px;border-radius:999px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.12);cursor:grab;user-select:none;font-size:13px;}
+    .token:active{cursor:grabbing}
+    .dropzone{margin-top:10px;padding:12px;border-radius:16px;background:rgba(0,0,0,.18);border:1px dashed rgba(255,255,255,.18);min-height:54px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+    .dropzone .placeholder{color:rgba(168,180,214,.75);font-size:13px;}
+
+    .kbd{font-family:var(--mono); font-size:12px; padding:2px 6px; border-radius:8px; border:1px solid rgba(255,255,255,.18); background:rgba(0,0,0,.20)}
+
+    .toast{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      max-width:min(460px, calc(100vw - 36px));
+      padding:12px 14px;
+      border-radius:16px;
+      background:rgba(17,26,46,.92);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:var(--shadow);
+      display:none;
+      z-index:9999;
+    }
+    .toast.show{display:block; animation:pop .12s ease-out}
+    @keyframes pop{from{transform:translateY(6px); opacity:.2} to{transform:translateY(0); opacity:1}}
+    .toast .t{margin:0; font-weight:800}
+    .toast .m{margin:6px 0 0; color:var(--muted); line-height:1.35}
+
+    .footerNote{color:rgba(168,180,214,.9);font-size:12px;line-height:1.45;}
+    .mini{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Reported Speech (B2) – Interactive Practice</h1>
+      <p class="sub">A mini web app with mixed task types: multiple choice, transformations, reporting verbs, verb patterns (-ing/to-infinitive), questions/commands, time & place changes, and sentence-building. Works offline. Teacher-friendly, student-proof-ish (no promises). 😉</p>
+    </div>
+    <div class="toolbar">
+      <div class="chip"><span>Mode:</span> <strong id="modeLabel">Practice</strong></div>
+      <button class="btn small" id="btnReset">Reset</button>
+      <button class="btn small" id="btnExport">Export results</button>
+      <button class="btn small" id="btnTeacher">Teacher mode</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Settings and progress">
+      <div class="hd"><h2>Settings</h2></div>
+      <div class="bd">
+        <label for="taskType">Task type</label>
+        <select id="taskType">
+          <option value="mix" selected>Mixed set (recommended)</option>
+          <option value="mcq">Multiple choice (accuracy & awareness)</option>
+          <option value="transform">Transformation (write the reported sentence)</option>
+          <option value="verbs">Reporting verbs (B2 nuance)</option>
+          <option value="patterns">Verb patterns (-ing / to-infinitive)</option>
+          <option value="qcmd">Questions & commands</option>
+          <option value="build">Sentence builder (drag tokens)</option>
+        </select>
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="b2" selected>B2</option>
+          <option value="b2plus">B2+ (more tricky)</option>
+        </select>
+
+        <label for="count">Number of tasks</label>
+        <select id="count">
+          <option>5</option>
+          <option selected>8</option>
+          <option>10</option>
+          <option>12</option>
+        </select>
+
+        <label for="timer">Timer</label>
+        <select id="timer">
+          <option value="off" selected>Off</option>
+          <option value="6">6 min</option>
+          <option value="8">8 min</option>
+          <option value="10">10 min</option>
+          <option value="12">12 min</option>
+        </select>
+
+        <div class="row">
+          <button class="btn primary" id="btnStart">Start / Restart set</button>
+          <button class="btn" id="btnNext" disabled>Next</button>
+        </div>
+
+        <div class="stat" aria-label="Progress stats">
+          <div class="box"><div class="k">Progress</div><div class="v"><span id="statIndex">0</span>/<span id="statTotal">0</span></div></div>
+          <div class="box"><div class="k">Score</div><div class="v"><span id="statScore">0</span></div></div>
+          <div class="box"><div class="k">Accuracy</div><div class="v"><span id="statAcc">0</span>%</div></div>
+          <div class="box"><div class="k">Time</div><div class="v"><span id="statTime">–</span></div></div>
+        </div>
+
+        <p class="mini"><strong>Tip:</strong> Use <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> to check answers in writing tasks. Use <span class="kbd">H</span> for a hint.</p>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.10); margin:16px 0">
+        <p class="footerNote"><strong>Teacher note:</strong> In Teacher mode you can reveal answers + explanations. Students can still click it… but if they do, you have my permission to give them the classic look.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Task area">
+      <div class="tabs" role="tablist" aria-label="Task tabs">
+        <div class="tab active" id="tabTask" role="tab" tabindex="0" aria-selected="true">Task</div>
+        <div class="tab" id="tabRules" role="tab" tabindex="0" aria-selected="false">Quick rules</div>
+        <div class="tab" id="tabBank" role="tab" tabindex="0" aria-selected="false">Phrase bank</div>
+      </div>
+
+      <div class="taskWrap" id="viewTask">
+        <div class="taskMeta">
+          <span class="badge" id="badgeType">—</span>
+          <span class="badge" id="badgeFocus">—</span>
+        </div>
+
+        <div class="prompt" id="promptBox">
+          <p class="quote" id="promptText">Press <strong>Start</strong> to begin.</p>
+          <p class="ctx" id="promptContext"></p>
+        </div>
+
+        <div id="dynamicArea"></div>
+
+        <div class="row" style="margin-top:14px">
+          <button class="btn good" id="btnCheck" disabled>Check</button>
+          <button class="btn" id="btnHint" disabled>Hint</button>
+          <button class="btn warn" id="btnExplain" disabled>Explain</button>
+          <button class="btn danger" id="btnSkip" disabled>Skip</button>
+        </div>
+
+        <div class="explain" id="explainBox" aria-live="polite"></div>
+      </div>
+
+      <div class="taskWrap" id="viewRules" style="display:none">
+        <div class="prompt">
+          <p class="quote" style="margin:0"><strong>Reported Speech – Quick Rules (B2)</strong></p>
+          <p class="ctx" style="margin-top:10px">
+            <strong>1) Backshift (often, not always):</strong><br>
+            present → past, past → past perfect, will → would, can → could. If the information is still true or reporting is immediate, backshift may be optional.<br><br>
+            <strong>2) Time/place changes:</strong> now → then, today → that day, tomorrow → the next/following day, yesterday → the day before, here → there, this/these → that/those.<br><br>
+            <strong>3) Pronouns & possessives:</strong> adjust I/you/my/our to fit the reporter’s point of view.<br><br>
+            <strong>4) Questions:</strong> no question word order; use <em>if/whether</em> for yes/no questions. E.g. “Where do you live?” → He asked where I lived.<br><br>
+            <strong>5) Commands/requests:</strong> reporting verb + object + <em>to</em>-infinitive. “Don’t be late.” → She told me not to be late.<br><br>
+            <strong>6) Reporting verbs & patterns:</strong> admit/deny + <em>-ing</em>; promise/refuse + <em>to-inf</em>; warn/advise/remind + <em>object + to-inf</em>; apologise (to sb) <em>for</em> + <em>-ing</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="taskWrap" id="viewBank" style="display:none">
+        <div class="prompt">
+          <p class="quote" style="margin:0"><strong>Phrase Bank (B2)</strong></p>
+          <p class="ctx" style="margin-top:10px">
+            <strong>Reporting verbs:</strong> admit, agree, apologise, argue, claim, complain, deny, insist, invite, promise, recommend, refuse, remind, suggest, warn.<br><br>
+            <strong>Patterns:</strong><br>
+            <em>verb + (that) clause</em>: admit/claim/deny/insist (that)…<br>
+            <em>verb + object + to-infinitive</em>: advise/tell/warn/remind + someone + to…<br>
+            <em>verb + -ing</em>: suggest/recommend + doing…<br>
+            <em>verb + (object) + preposition + -ing</em>: apologise (to sb) for doing…<br><br>
+            <strong>Useful discourse:</strong> He pointed out that… / She emphasised that… / They hinted that… / I reassured him that…
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <p class="t" id="toastTitle">Notice</p>
+    <p class="m" id="toastMsg">—</p>
+  </div>
+
+<script>
+(function(){
+  // Utilities
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+  const norm = (s) => (s || "").toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, " ").trim();
+
+  function toast(title, msg){
+    const t = $('#toast');
+    $('#toastTitle').textContent = title;
+    $('#toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(()=>t.classList.remove('show'), 2600);
+  }
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      const tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+    }
+    return a;
+  }
+
+  function nowISO(){
+    return new Date().toISOString().replace('T',' ').slice(0,19);
+  }
+
+  // BANK (includes patterns)
+  const BANK = {
+    b2:{
+      mcq:[
+        {id:'mcq1',focus:'backshift & pronouns',prompt:'"I’m meeting Emma here tomorrow," Jake said.',ctx:'Report it two days later.',choices:[
+          'Jake said (that) he was meeting Emma there the next day.',
+          'Jake said (that) I am meeting Emma here tomorrow.',
+          'Jake said (that) he is meeting Emma here the next day.',
+          'Jake said (that) he met Emma there tomorrow.'
+        ],answer:0,explain:'Two days later → “tomorrow” becomes “the next/following day”. “I” → “he”. “here” → “there”. Present continuous usually backshifts to past continuous.'},
+        {id:'mcq2',focus:'past to past perfect',prompt:'"We didn’t recognise him because we had never met him before," they said.',ctx:'Choose the best reported version.',choices:[
+          'They said (that) they hadn’t recognised him because they had never met him before.',
+          'They said (that) they didn’t recognise him because they never met him before.',
+          'They said (that) they weren’t recognising him because they had never met him before.',
+          'They told that they hadn’t recognised him because they have never met him before.'
+        ],answer:0,explain:'Past simple often shifts to past perfect in later reporting. “Told” needs an object (told me/us/him…).'},
+        {id:'mcq3',focus:'yes/no questions',prompt:'"Do you still work remotely?" Marta asked.',ctx:'Pick the correct reported question.',choices:[
+          'Marta asked if I still worked remotely.',
+          'Marta asked did I still work remotely.',
+          'Marta asked if did I still work remotely.',
+          'Marta asked whether do I still work remotely.'
+        ],answer:0,explain:'Reported questions use statement word order. Use if/whether for yes/no questions.'}
+      ],
+      transform:[
+        {id:'tr1',focus:'present perfect → past perfect',prompt:'"I’ve never tried sushi," Alex said.',ctx:'Report it later.',answers:[
+          'Alex said (that) he had never tried sushi.','Alex said he’d never tried sushi.'
+        ],hint:'Present perfect → past perfect: have/has + V3 → had + V3.',explain:'I → he; have never tried → had never tried.'}
+      ],
+      verbs:[
+        {id:'vb1',focus:'admit / deny',prompt:'Choose the best reporting verb + structure.',ctx:'Original: "OK, I broke the window," Leo said.',choices:[
+          'Leo denied breaking the window.','Leo admitted breaking the window.','Leo insisted to break the window.','Leo suggested to break the window.'
+        ],answer:1,explain:'Admit matches accepting responsibility. Pattern: admit + -ing.'}
+      ],
+      patterns:[
+        {id:'pt1',focus:'suggest + -ing',prompt:'Choose the correct form.',ctx:'Original: "Let’s take a taxi," he said.',choices:[
+          'He suggested taking a taxi.','He suggested to take a taxi.','He suggested take a taxi.','He suggested that taking a taxi.'
+        ],answer:0,explain:'Suggest commonly takes -ing (or suggest (that) + clause).'},
+        {id:'pt2',focus:'promise + to-infinitive',prompt:'Choose the correct form.',ctx:'Original: "I’ll help you tomorrow," she said.',choices:[
+          'She promised helping me the next day.','She promised to help me the next day.','She promised that to help me the next day.','She promised me helping the next day.'
+        ],answer:1,explain:'Promise + to-infinitive.'},
+        {id:'pt3',focus:'warn + object + not to',prompt:'Choose the correct form.',ctx:'Original: "Don’t touch it," she said to him.',choices:[
+          'She warned him not touching it.','She warned him not to touch it.','She warned to him not to touch it.','She warned him that not touch it.'
+        ],answer:1,explain:'Warn + object + (not) to-infinitive.'},
+        {id:'pt4',focus:'apologise for + -ing',prompt:'Choose the correct form.',ctx:'Original: "I’m sorry I forgot," he said.',choices:[
+          'He apologised for forgetting.','He apologised to forget.','He apologised for to forget.','He apologised forgetting.'
+        ],answer:0,explain:'Apologise for + -ing.'},
+        {id:'pt5',focus:'refuse + to-infinitive',prompt:'Choose the correct form.',ctx:'Original: "No, I won’t sign it," he said.',choices:[
+          'He refused signing it.','He refused to sign it.','He refused that he signed it.','He refused sign it.'
+        ],answer:1,explain:'Refuse + to-infinitive.'}
+      ],
+      qcmd:[
+        {id:'qc1',focus:'wh-question',prompt:'"Where did you park the car?" she asked me.',ctx:'Report the question.',answers:[
+          'She asked me where I had parked the car.','She asked me where I\'d parked the car.'
+        ],hint:'Use statement word order. Past simple often → past perfect.',explain:'No auxiliary “did” in reported questions.'}
+      ],
+      build:[
+        {id:'bd1',focus:'time/place + backshift',prompt:'Build the reported sentence.',ctx:'Original: "We’re leaving here now," they said.',target:'They said (that) they were leaving there then.',tokens:['They','said','(that)','they','were','leaving','there','then','.']}
+      ]
+    },
+    b2plus:{
+      mcq:[
+        {id:'mcp1',focus:'general truth',prompt:'"Water boils at 100°C," the teacher said.',ctx:'Choose the best reported version.',choices:[
+          'The teacher said (that) water boils at 100°C.','The teacher said (that) water boiled at 100°C.','The teacher said (that) water had boiled at 100°C.','The teacher told (that) water boils at 100°C.'
+        ],answer:0,explain:'General truths often stay in the present. “Told” needs an object.'}
+      ],
+      transform:[],
+      verbs:[],
+      patterns:[
+        {id:'pp1',focus:'advise + object + to',prompt:'Choose the correct form.',ctx:'Original: "You should speak to the manager," she said to me.',choices:[
+          'She suggested me to speak to the manager.','She advised me to speak to the manager.','She advised speaking to the manager me.','She suggested to speak to the manager.'
+        ],answer:1,explain:'Advise + object + to-infinitive.'}
+      ],
+      qcmd:[],
+      build:[]
+    }
+  };
+
+  // State
+  const state = {
+    tasks:[], idx:-1, score:0, attempts:0, correct:0,
+    timerSec:null, timerId:null, currentAnswered:false,
+    teacher:false, answersLog:[], _selected:null, _built:[]
+  };
+
+  // Tabs
+  function setTab(which){
+    const tabs=[['tabTask','viewTask'],['tabRules','viewRules'],['tabBank','viewBank']];
+    for(const tv of tabs){
+      const t=tv[0], v=tv[1];
+      const on=(t===which);
+      $('#'+t).classList.toggle('active', on);
+      $('#'+t).setAttribute('aria-selected', on?'true':'false');
+      $('#'+v).style.display = on ? 'block':'none';
+    }
+  }
+  $('#tabTask').addEventListener('click', ()=>setTab('tabTask'));
+  $('#tabRules').addEventListener('click', ()=>setTab('tabRules'));
+  $('#tabBank').addEventListener('click', ()=>setTab('tabBank'));
+
+  // Build set
+  function buildSet(){
+    const type=$('#taskType').value;
+    const level=$('#difficulty').value;
+    const count=parseInt($('#count').value,10);
+    const pack=BANK[level];
+    const pools={
+      mcq:pack.mcq||[], transform:pack.transform||[], verbs:pack.verbs||[],
+      patterns:pack.patterns||[], qcmd:pack.qcmd||[], build:pack.build||[]
+    };
+
+    let candidates=[];
+    if(type==='mix'){
+      const order=['mcq','transform','verbs','patterns','qcmd','build'];
+      for(const k of order){ candidates = candidates.concat((pools[k]||[]).map(x=>Object.assign({_type:k}, x))); }
+    } else {
+      candidates = (pools[type]||[]).map(x=>Object.assign({_type:type}, x));
+    }
+    if(!candidates.length){ toast('No tasks','Try a different selection.'); return []; }
+
+    const byType={};
+    shuffle(candidates).forEach(c=>{ (byType[c._type]=byType[c._type]||[]).push(c); });
+
+    const picked=[];
+    if(type==='mix'){
+      const order=shuffle(['mcq','transform','verbs','patterns','qcmd','build']);
+      while(picked.length<count){
+        let progressed=false;
+        for(const k of order){
+          if(picked.length>=count) break;
+          if(byType[k] && byType[k].length){ picked.push(byType[k].shift()); progressed=true; }
+        }
+        if(!progressed) break;
+      }
+    } else {
+      while(picked.length<count && candidates.length){
+        picked.push(candidates.pop());
+      }
+    }
+
+    const seen={};
+    return picked.filter(t=>{ if(seen[t.id]) return false; seen[t.id]=1; return true; }).slice(0,count);
+  }
+
+  function setMeta(task){
+    const label={mcq:'MCQ',transform:'Transformation',verbs:'Reporting verbs',patterns:'Verb patterns',qcmd:'Questions/commands',build:'Sentence builder'};
+    $('#badgeType').textContent = 'Type: ' + (label[task._type]||task._type);
+    $('#badgeFocus').textContent = 'Focus: ' + (task.focus || 'Reported speech');
+  }
+
+  function updateStats(){
+    $('#statIndex').textContent = String(Math.max(0, state.idx+1));
+    $('#statTotal').textContent = String(state.tasks.length);
+    $('#statScore').textContent = String(state.score);
+    const acc = state.attempts ? Math.round((state.correct/state.attempts)*100) : 0;
+    $('#statAcc').textContent = String(acc);
+    if(state.timerSec==null){ $('#statTime').textContent='–'; }
+    else {
+      const m=Math.floor(state.timerSec/60), s=state.timerSec%60;
+      $('#statTime').textContent = m + ':' + String(s).padStart(2,'0');
+    }
+  }
+
+  function clearExplain(){
+    $('#explainBox').classList.remove('show');
+    $('#explainBox').innerHTML='';
+  }
+
+  function renderTask(){
+    clearExplain();
+    const task=state.tasks[state.idx];
+    state.currentAnswered=false;
+    state._selected=null;
+    state._built=[];
+
+    $('#promptText').textContent = task.prompt;
+    $('#promptContext').textContent = task.ctx || '';
+    setMeta(task);
+
+    const area=$('#dynamicArea');
+    area.innerHTML='';
+
+    $('#btnCheck').disabled=false;
+    $('#btnHint').disabled=false;
+    $('#btnExplain').disabled=false;
+    $('#btnSkip').disabled=false;
+    $('#btnNext').disabled=true;
+
+    const isChoice = (task._type==='mcq' || task._type==='verbs' || task._type==='patterns');
+
+    if(isChoice){
+      const wrap=document.createElement('div');
+      wrap.className='choices';
+      task.choices.forEach((c,i)=>{
+        const div=document.createElement('div');
+        div.className='choice';
+        div.textContent=c;
+        div.tabIndex=0;
+        div.addEventListener('click', ()=>selectMCQ(i));
+        div.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); selectMCQ(i); } });
+        wrap.appendChild(div);
+      });
+      area.appendChild(wrap);
+      const note=document.createElement('p');
+      note.className='mini';
+      note.textContent='Click an option, then press Check.';
+      area.appendChild(note);
+    }
+
+    if(task._type==='transform' || task._type==='qcmd'){
+      const lab=document.createElement('label');
+      lab.textContent='Your answer (one sentence)';
+      area.appendChild(lab);
+      const ta=document.createElement('textarea');
+      ta.id='txtAnswer';
+      ta.placeholder='Type the reported sentence here…';
+      ta.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); checkAnswer(); } });
+      area.appendChild(ta);
+      const mini=document.createElement('p');
+      mini.className='mini';
+      mini.innerHTML="Shortcut: <span class='kbd'>Ctrl</span>+<span class='kbd'>Enter</span> to check.";
+      area.appendChild(mini);
+    }
+
+    if(task._type==='build'){
+      const tokens=document.createElement('div');
+      tokens.className='tokens';
+      tokens.id='tokens';
+      const dz=document.createElement('div');
+      dz.className='dropzone';
+      dz.id='dropzone';
+      const ph=document.createElement('div');
+      ph.className='placeholder';
+      ph.textContent='Drag or click tokens to build the sentence…';
+      dz.appendChild(ph);
+
+      (task.tokens||[]).forEach((t)=>{
+        const el=document.createElement('div');
+        el.className='token';
+        el.textContent=t;
+        el.draggable=true;
+        el.addEventListener('dragstart', (e)=>{ e.dataTransfer.setData('text/plain', t); e.dataTransfer.effectAllowed='move'; });
+        el.addEventListener('click', ()=>addTokenToDrop(t));
+        tokens.appendChild(el);
+      });
+
+      dz.addEventListener('dragover', (e)=>e.preventDefault());
+      dz.addEventListener('drop', (e)=>{ e.preventDefault(); const t=e.dataTransfer.getData('text/plain'); if(t) addTokenToDrop(t); });
+
+      area.appendChild(tokens);
+      area.appendChild(dz);
+      const mini=document.createElement('p');
+      mini.className='mini';
+      mini.textContent='Tip: click tokens if dragging is annoying.';
+      area.appendChild(mini);
+    }
+
+    updateStats();
+  }
+
+  function addTokenToDrop(t){
+    const dz=$('#dropzone');
+    if(!dz) return;
+    const ph=dz.querySelector('.placeholder');
+    if(ph) ph.remove();
+
+    state._built.push(t);
+    const el=document.createElement('div');
+    el.className='token';
+    el.textContent=t;
+    el.title='Click to remove';
+    el.addEventListener('click', ()=>{
+      const i=state._built.indexOf(t);
+      if(i>=0) state._built.splice(i,1);
+      el.remove();
+      if(!dz.querySelector('.token')){
+        const ph2=document.createElement('div');
+        ph2.className='placeholder';
+        ph2.textContent='Drag or click tokens to build the sentence…';
+        dz.appendChild(ph2);
+      }
+    });
+    dz.appendChild(el);
+  }
+
+  function selectMCQ(i){
+    state._selected=i;
+    const choices=$$('.choice', $('#dynamicArea'));
+    choices.forEach((c,idx)=>{ c.style.outline = (idx===i) ? '2px solid rgba(124,219,255,.55)' : 'none'; });
+  }
+
+  function showExplain(task){
+    const box=$('#explainBox');
+    const ans = task.choices ? task.choices[task.answer] : (task.answers ? task.answers.join('<br>') : task.target);
+    box.innerHTML = '<strong>Answer:</strong><br>' + ans + '<br><br><strong>Why:</strong> ' + (task.explain||'—');
+    box.classList.add('show');
+  }
+
+  function showHint(){
+    const task=state.tasks[state.idx];
+    if(!task) return;
+    const generic={
+      mcq:'Look for backshift, pronouns, and time/place changes.',
+      verbs:'Match meaning first, then check the pattern.',
+      patterns:'Pick the correct pattern (-ing / to-inf / object + to-inf / for + -ing).',
+      transform:'Check backshift, pronouns, and time expressions.',
+      qcmd:'No question word order. Use if/whether or wh-clause + statement order.',
+      build:'Build a correct clause/infinitive structure. Watch time/place words.'
+    };
+    toast('Hint', task.hint || generic[task._type] || 'Focus on meaning + structure.');
+  }
+
+  // ✅ The missing function you asked about:
+  function checkAnswer(){
+    const task=state.tasks[state.idx];
+    if(!task) return;
+
+    if(state.currentAnswered){
+      toast('Already checked','Press Next to continue.');
+      return;
+    }
+
+    state.attempts++;
+    let correct=false;
+
+    const isChoice = (task._type==='mcq' || task._type==='verbs' || task._type==='patterns');
+
+    if(isChoice){
+      if(state._selected==null){ toast('Choose one','Select an option first.'); state.attempts--; return; }
+      correct = (state._selected === task.answer);
+      const choices=$$('.choice', $('#dynamicArea'));
+      choices.forEach((c,i)=>{
+        c.classList.remove('correct','wrong');
+        if(i===task.answer) c.classList.add('correct');
+        if(i===state._selected && i!==task.answer) c.classList.add('wrong');
+      });
+    }
+
+    if(task._type==='transform' || task._type==='qcmd'){
+      const user = ($('#txtAnswer')?.value || '').trim();
+      if(!user){ toast('No answer','Write something first.'); state.attempts--; return; }
+      const cleanUser = norm(user).replace(/[.,!?]/g,'');
+      correct = (task.answers||[]).some(a => norm(a).replace(/[.,!?]/g,'') === cleanUser);
+    }
+
+    if(task._type==='build'){
+      const built = state._built.join(' ');
+      correct = (norm(built) === norm(task.target));
+    }
+
+    if(correct){ state.score += 2; state.correct++; toast('Correct ✅','Well done!'); }
+    else { toast('Not quite ❌','Check the explanation.'); showExplain(task); }
+
+    state.answersLog.push({
+      at: nowISO(), idx: state.idx+1, type: task._type, id: task.id,
+      prompt: task.prompt, correct: !!correct,
+      expected: task.choices ? task.choices[task.answer] : (task.answers ? task.answers[0] : task.target)
+    });
+
+    state.currentAnswered=true;
+    $('#btnNext').disabled=false;
+    updateStats();
+  }
+
+  function nextTask(){
+    if(state.idx < state.tasks.length-1){ state.idx++; renderTask(); }
+    else {
+      toast('Finished 🎉','Set complete. Export results if you want.');
+      $('#btnNext').disabled=true;
+      $('#btnCheck').disabled=true;
+      $('#btnHint').disabled=true;
+      $('#btnExplain').disabled=true;
+      $('#btnSkip').disabled=true;
+    }
+  }
+
+  function toggleExplain(){
+    const task=state.tasks[state.idx];
+    if(!task) return;
+    const box=$('#explainBox');
+    if(box.classList.contains('show')) box.classList.remove('show');
+    else showExplain(task);
+  }
+
+  function skipTask(){
+    toast('Skipped','Moving on…');
+    nextTask();
+  }
+
+  function stopTimer(){
+    if(state.timerId){ clearInterval(state.timerId); state.timerId=null; }
+  }
+
+  function startSet(){
+    stopTimer();
+    state.tasks = buildSet();
+    if(!state.tasks.length) return;
+
+    state.idx=0; state.score=0; state.attempts=0; state.correct=0; state.answersLog=[];
+
+    const t=$('#timer').value;
+    if(t==='off'){ state.timerSec=null; }
+    else {
+      state.timerSec=parseInt(t,10)*60;
+      state.timerId=setInterval(()=>{
+        state.timerSec--;
+        updateStats();
+        if(state.timerSec<=0){
+          toast('Time!','Timer finished.');
+          stopTimer();
+          $('#btnCheck').disabled=true; $('#btnHint').disabled=true; $('#btnExplain').disabled=true; $('#btnSkip').disabled=true; $('#btnNext').disabled=true;
+        }
+      },1000);
+    }
+
+    renderTask();
+    toast('Set started', state.tasks.length + ' tasks loaded.');
+  }
+
+  function resetAll(){
+    stopTimer();
+    state.tasks=[]; state.idx=-1; state.score=0; state.attempts=0; state.correct=0;
+    state.timerSec=null; state.currentAnswered=false; state.answersLog=[]; state._selected=null; state._built=[];
+
+    $('#promptText').innerHTML='Press <strong>Start</strong> to begin.';
+    $('#promptContext').textContent='';
+    $('#dynamicArea').innerHTML='';
+    $('#badgeType').textContent='—';
+    $('#badgeFocus').textContent='—';
+
+    $('#btnNext').disabled=true;
+    $('#btnCheck').disabled=true;
+    $('#btnHint').disabled=true;
+    $('#btnExplain').disabled=true;
+    $('#btnSkip').disabled=true;
+
+    updateStats();
+  }
+
+  function exportResults(){
+    const payload={
+      exportedAt: nowISO(),
+      settings:{taskType:$('#taskType').value,difficulty:$('#difficulty').value,count:$('#count').value,timer:$('#timer').value},
+      summary:{total:state.tasks.length,attempts:state.attempts,correct:state.correct,score:state.score},
+      log: state.answersLog
+    };
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='reported-speech-results-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    toast('Exported','JSON file downloaded.');
+  }
+
+  function toggleTeacher(){
+    state.teacher=!state.teacher;
+    $('#modeLabel').textContent = state.teacher ? 'Teacher' : 'Practice';
+    toast('Mode', state.teacher ? 'Teacher mode ON.' : 'Teacher mode OFF.');
+  }
+
+  // Wire up
+  $('#btnStart').addEventListener('click', startSet);
+  $('#btnNext').addEventListener('click', nextTask);
+  $('#btnCheck').addEventListener('click', checkAnswer);
+  $('#btnHint').addEventListener('click', showHint);
+  $('#btnExplain').addEventListener('click', toggleExplain);
+  $('#btnSkip').addEventListener('click', skipTask);
+  $('#btnReset').addEventListener('click', resetAll);
+  $('#btnExport').addEventListener('click', exportResults);
+  $('#btnTeacher').addEventListener('click', toggleTeacher);
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key.toLowerCase()==='h' && !$('#btnHint').disabled) showHint();
+  });
+
+  // Init
+  resetAll();
+})();
+</script>
+</body>
+</html>
